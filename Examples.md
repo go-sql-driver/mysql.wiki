@@ -1,5 +1,4 @@
 
-
 ## [RawBytes](http://golang.org/pkg/database/sql/#RawBytes "sql.RawBytes")
 
 ```go
@@ -35,6 +34,7 @@ func main() {
 	// Fetch rows
 	var a, b, c sql.RawBytes
 	for rows.Next() {
+		// get RawBytes from data
 		err = rows.Scan(&a, &b, &c)
 		if err != nil {
 			panic(err.Error())
