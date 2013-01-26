@@ -1,4 +1,3 @@
-
 ## [RawBytes](http://golang.org/pkg/database/sql/#RawBytes "sql.RawBytes")
 
 ```go
@@ -19,7 +18,7 @@ func main() {
 	defer db.Close()
 
 	// Execute the query
-	rows, err := db.Query("SELECT a, b, c FROM table")
+	rows, err := db.Query("SELECT * FROM table LIMIT 2")
 	if err != nil {
 		panic(err.Error())
 	}
@@ -29,37 +28,35 @@ func main() {
 	if err != nil {
 		panic(err.Error())
 	}
-	fmt.Println(columns)
+
+	// we Scan the values into cols
+	cols := make([]sql.RawBytes, len(columns))
+	// but Scan uses interface{}, so we first store the references to cols
+	readCols := make([]interface{}, len(columns))
+	for i, _ := range cols {
+		readCols[i] = &cols[i]
+	}
 
 	// Fetch rows
-	var a, b, c sql.RawBytes
 	for rows.Next() {
 		// get RawBytes from data
-		err = rows.Scan(&a, &b, &c)
+		err = rows.Scan(readCols...)
 		if err != nil {
 			panic(err.Error())
 		}
 
-		// Now do something with the data. Here we just print it as a string.
-		// Since RawBytes might be nil, we must check this before converting to string:
-		if a == nil {
-			fmt.Print(nil)
-		} else {
-			fmt.Print(string(a))
+		// Now do something with the data. Here we just print each column as a string.
+		for i, col := range cols {
+			// Since RawBytes might be nil, we must check this before converting to string:
+			var value string
+			if col == nil {
+				value = "NULL"
+			} else {
+				value = string(col)
+			}
+			fmt.Println(columns[i], ":\t", value)
 		}
-		fmt.Print(` | `)
-		if b == nil {
-			fmt.Print(nil)
-		} else {
-			fmt.Print(string(b))
-		}
-		fmt.Print(` | `)
-		if c == nil {
-			fmt.Print(nil)
-		} else {
-			fmt.Print(string(c))
-		}
-		fmt.Println()
+		fmt.Println("-----------------------------------")
 	}
 }
 ```
