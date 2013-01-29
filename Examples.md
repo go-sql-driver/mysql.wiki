@@ -18,7 +18,7 @@ func main() {
 	defer db.Close()
 
 	// Execute the query
-	rows, err := db.Query("SELECT * FROM table LIMIT 2")
+	rows, err := db.Query("SELECT * FROM table")
 	if err != nil {
 		panic(err.Error())
 	}
