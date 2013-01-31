@@ -3,7 +3,7 @@ With MySQL version 4.1 came a protocol change, which introduced a more secure pa
 The variable `old_password` was added, which enables legacy support for the old password authentication but disables the new, more secure one.
 The old password authentication uses a very weak hashing which is why it is considered [insecure](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2003-1480). You should not use it, if you don't need legacy support!
 
-Because it is insecure and deprecated go-mysql-driver **does not support** this old password authentication system! In order to use this driver, you will need to disable old password (Disabled by default now on most installations).
+Because it is insecure and deprecated Go-MySQL-Driver **does not support** this old password authentication system! In order to use this driver, you will need to disable old password (Disabled by default now on most installations).
 
 # How do I disable it?
 Set `old_passwords` to `false` in your `my.cnf` (`my.ini` on Windows), MySQL's configuration file.
