@@ -29,6 +29,7 @@ func main() {
 
 	// Fetch rows
 	for rows.Next() {
+		// Scan the value to string
 		err = rows.Scan(&ts)
 		if err != nil {
 			panic(err.Error())
