@@ -35,7 +35,10 @@ func main() {
 		}
 
 		// Parse the string to time.Time
-		tt, _ = time.Parse("2006-01-02 15:04:05", ts)
+		tt, err = time.Parse("2006-01-02 15:04:05", ts)
+		if err != nil {
+			panic(err.Error())
+		}
 
 		// Do something... here we just print the value
 		fmt.Println(tt.String())
