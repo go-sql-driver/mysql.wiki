@@ -1,3 +1,57 @@
+## Prepared Statements
+Assume an empty table with the layout
+```
++--------------+---------+------+-----+---------+-------+
+| Field        | Type    | Null | Key | Default | Extra |
++--------------+---------+------+-----+---------+-------+
+| number       | int(11) | NO   | PRI | NULL    |       |
+| squareNumber | int(11) | NO   |     | NULL    |       |
++--------------+---------+------+-----+---------+-------+
+```
+In this example we prepare two statements - one for inserting tuples (rows) and one to query.
+
+```go
+package main
+
+import (
+	"database/sql"
+	"fmt"
+	_ "github.com/Go-SQL-Driver/MySQL"
+)
+
+func main() {
+	db, err := sql.Open("mysql", "root:root@/database")
+	if err != nil {
+		panic(err)
+	}
+
+	// Prepare statement for inserting data
+	stmtIns, err := db.Prepare("INSERT INTO squareNum VALUES( ?, ? )") // ? = placeholder
+	if err != nil {
+		panic(err)
+	}
+
+	// Prepare statement for reading data
+	stmtOut, err := db.Prepare("SELECT squareNumber FROM squarenum WHERE number = ?")
+
+	// Insert square numbers for 0-24 in the database
+	for i := 0; i < 25; i++ {
+		_, err = stmtIns.Exec(i, (i * i)) // Insert tuples (i, i^2)
+		if err != nil {
+			panic(err)
+		}
+	}
+
+	// Query the square-number of 13
+	var squareNum int
+	err = stmtOut.QueryRow(13).Scan(&squareNum) // WHERE number = 13
+	if err != nil {
+		panic(err)
+	}
+	fmt.Printf("The square number of 13 is: %d", squareNum)
+}
+```
+
 ## [`time.Time`](http://golang.org/pkg/time/#Time) from `DATETIME`value
 
 Due to [Issue #9](https://github.com/Go-SQL-Driver/MySQL/issues/9) Go-MySQL-Driver currently doesn't support `Scan(*time.Time)`. Here is a simple workaround:
@@ -21,7 +75,7 @@ func main() {
 	// Execute the query
 	rows, err := db.Query("SELECT timestamp FROM table")
 	if err != nil {
-		panic(err.Error())
+		panic(err)
 	}
 
 	var ts string
@@ -32,13 +86,13 @@ func main() {
 		// Scan the value to string
 		err = rows.Scan(&ts)
 		if err != nil {
-			panic(err.Error())
+			panic(err)
 		}
 
 		// Parse the string to time.Time
 		tt, err = time.Parse("2006-01-02 15:04:05", ts)
 		if err != nil {
-			panic(err.Error())
+			panic(err)
 		}
 
 		// Do something... here we just print the value
@@ -70,13 +124,13 @@ func main() {
 	// Execute the query
 	rows, err := db.Query("SELECT * FROM table")
 	if err != nil {
-		panic(err.Error())
+		panic(err)
 	}
 
 	// Get column names
 	columns, err := rows.Columns()
 	if err != nil {
-		panic(err.Error())
+		panic(err)
 	}
 
 	// Make a slice for the values
@@ -95,7 +149,7 @@ func main() {
 		// get RawBytes from data
 		err = rows.Scan(scanArgs...)
 		if err != nil {
-			panic(err.Error())
+			panic(err)
 		}
 
 		// Now do something with the data.
