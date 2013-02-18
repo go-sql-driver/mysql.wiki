@@ -1,5 +1,5 @@
 ## Prepared Statements
-Assume an empty table with the layout
+Assume an empty table with the following layout:
 ```
 +--------------+---------+------+-----+---------+-------+
 | Field        | Type    | Null | Key | Default | Extra |
