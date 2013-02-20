@@ -1,3 +1,5 @@
+Many use cases are covered by the [tests of Go-MySQL-Driver](https://github.com/Go-SQL-Driver/MySQL/blob/master/driver_test.go "Golang MySQL driver tests"). You might find what you are looking for there.
+
 ## Prepared Statements
 Assume an empty table with the following layout:
 ```
