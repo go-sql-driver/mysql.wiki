@@ -1,5 +1,5 @@
 # What is old_passwords?
-With MySQL version 4.1 came a protocol change, which introduced a more secure password authentication.
+With MySQL version 4.1 (published in **2004**!) came a protocol change, which introduced a more secure password authentication.
 The variable `old_password` was added, which enables legacy support for the old password authentication but disables the new, more secure one.
 The old password authentication uses a very weak hashing which is why it is considered [insecure](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2003-1480). You should not use it, if you don't need legacy support!
 
