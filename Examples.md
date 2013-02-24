@@ -50,13 +50,21 @@ func main() {
 		}
 	}
 
+	var squareNum int // we "scan" the result in here
+
 	// Query the square-number of 13
-	var squareNum int
 	err = stmtOut.QueryRow(13).Scan(&squareNum) // WHERE number = 13
 	if err != nil {
 		panic(err)
 	}
 	fmt.Printf("The square number of 13 is: %d", squareNum)
+
+	// Query another number.. 1 maybe?
+	err = stmtOut.QueryRow(1).Scan(&squareNum) // WHERE number = 1
+	if err != nil {
+		panic(err)
+	}
+	fmt.Printf("The square number of 1 is: %d", squareNum)
 }
 ```
 
