@@ -92,7 +92,7 @@ func main() {
 		}
 
 		// Parse the string to time.Time
-		tt, err = time.Parse("2006-01-02 15:04:05", ts)
+		tt, err = time.Parse("2006-01-02 15:04:05", ts) // this assumes UTC as timezone
 		if err != nil {
 			panic(err)
 		}
