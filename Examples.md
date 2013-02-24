@@ -26,15 +26,21 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+	defer db.Close()
 
 	// Prepare statement for inserting data
 	stmtIns, err := db.Prepare("INSERT INTO squareNum VALUES( ?, ? )") // ? = placeholder
 	if err != nil {
 		panic(err)
 	}
+	defer stmtIns.Close() // Close the statements when we leave main() / the program terminates
 
 	// Prepare statement for reading data
 	stmtOut, err := db.Prepare("SELECT squareNumber FROM squarenum WHERE number = ?")
+	if err != nil {
+		panic(err)
+	}
+	defer stmtOut.Close()
 
 	// Insert square numbers for 0-24 in the database
 	for i := 0; i < 25; i++ {
