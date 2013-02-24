@@ -33,7 +33,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	defer stmtIns.Close() // Close the statements when we leave main() / the program terminates
+	defer stmtIns.Close() // Close the statement when we leave main() / the program terminates
 
 	// Prepare statement for reading data
 	stmtOut, err := db.Prepare("SELECT squareNumber FROM squarenum WHERE number = ?")
