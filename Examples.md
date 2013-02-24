@@ -68,7 +68,7 @@ import (
 
 func main() {
 	// Open database connection
-	db, err := sql.Open("mysql", "user:password@/dbname?charset=utf8")
+	db, err := sql.Open("mysql", "user:password@/dbname")
 	if err != nil {
 		panic(err)
 	}
