@@ -24,21 +24,21 @@ import (
 func main() {
 	db, err := sql.Open("mysql", "user:password@/database")
 	if err != nil {
-		panic(err)
+		panic(err.Error())
 	}
 	defer db.Close()
 
 	// Prepare statement for inserting data
 	stmtIns, err := db.Prepare("INSERT INTO squareNum VALUES( ?, ? )") // ? = placeholder
 	if err != nil {
-		panic(err)
+		panic(err.Error())
 	}
 	defer stmtIns.Close() // Close the statement when we leave main() / the program terminates
 
 	// Prepare statement for reading data
 	stmtOut, err := db.Prepare("SELECT squareNumber FROM squarenum WHERE number = ?")
 	if err != nil {
-		panic(err)
+		panic(err.Error())
 	}
 	defer stmtOut.Close()
 
@@ -46,7 +46,7 @@ func main() {
 	for i := 0; i < 25; i++ {
 		_, err = stmtIns.Exec(i, (i * i)) // Insert tuples (i, i^2)
 		if err != nil {
-			panic(err)
+			panic(err.Error())
 		}
 	}
 
@@ -55,14 +55,14 @@ func main() {
 	// Query the square-number of 13
 	err = stmtOut.QueryRow(13).Scan(&squareNum) // WHERE number = 13
 	if err != nil {
-		panic(err)
+		panic(err.Error())
 	}
 	fmt.Printf("The square number of 13 is: %d", squareNum)
 
 	// Query another number.. 1 maybe?
 	err = stmtOut.QueryRow(1).Scan(&squareNum) // WHERE number = 1
 	if err != nil {
-		panic(err)
+		panic(err.Error())
 	}
 	fmt.Printf("The square number of 1 is: %d", squareNum)
 }
@@ -84,14 +84,14 @@ func main() {
 	// Open database connection
 	db, err := sql.Open("mysql", "user:password@/dbname")
 	if err != nil {
-		panic(err)
+		panic(err.Error())
 	}
 	defer db.Close()
 
 	// Execute the query
 	rows, err := db.Query("SELECT timestamp FROM table")
 	if err != nil {
-		panic(err)
+		panic(err.Error())
 	}
 
 	var ts string
@@ -102,13 +102,13 @@ func main() {
 		// Scan the value to string
 		err = rows.Scan(&ts)
 		if err != nil {
-			panic(err)
+			panic(err.Error())
 		}
 
 		// Parse the string to time.Time
 		tt, err = time.Parse("2006-01-02 15:04:05", ts) // this assumes UTC as timezone
 		if err != nil {
-			panic(err)
+			panic(err.Error())
 		}
 
 		// Do something... here we just print the value
@@ -133,20 +133,20 @@ func main() {
 	// Open database connection
 	db, err := sql.Open("mysql", "user:password@/dbname?charset=utf8")
 	if err != nil {
-		panic(err)
+		panic(err.Error())
 	}
 	defer db.Close()
 
 	// Execute the query
 	rows, err := db.Query("SELECT * FROM table")
 	if err != nil {
-		panic(err)
+		panic(err.Error())
 	}
 
 	// Get column names
 	columns, err := rows.Columns()
 	if err != nil {
-		panic(err)
+		panic(err.Error())
 	}
 
 	// Make a slice for the values
@@ -165,7 +165,7 @@ func main() {
 		// get RawBytes from data
 		err = rows.Scan(scanArgs...)
 		if err != nil {
-			panic(err)
+			panic(err.Error())
 		}
 
 		// Now do something with the data.
