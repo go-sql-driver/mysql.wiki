@@ -15,5 +15,5 @@ $ SET MYSQL_TEST_PASS=root
 * `MYSQL_TEST_USER` ( User )
 * `MYSQL_TEST_PASS` ( Password )
 * `MYSQL_TEST_PROT` ( Network Protocol )
-* `MYSQL_TEST_ADRR` ( Network Adress )
+* `MYSQL_TEST_ADDR` ( Network Adress )
 * `MYSQL_TEST_DBNAME` ( Database name)
