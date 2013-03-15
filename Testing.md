@@ -17,3 +17,4 @@ $ SET MYSQL_TEST_PASS=root
 * `MYSQL_TEST_PROT` ( Network Protocol )
 * `MYSQL_TEST_ADDR` ( Network Adress )
 * `MYSQL_TEST_DBNAME` ( Database name)
+* `MYSQL_TEST_CONCURRENT` ( 1 = enable ConcurrentTest )
