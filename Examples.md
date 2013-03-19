@@ -1,4 +1,4 @@
-Many use cases are covered by the [tests of Go-MySQL-Driver](https://github.com/Go-SQL-Driver/MySQL/blob/master/driver_test.go "Golang MySQL driver tests"). You might find what you are looking for there.
+Many use cases are covered by the [tests of Go-MySQL-Driver](https://github.com/go-sql-driver/mysql/blob/master/driver_test.go "Golang MySQL driver tests"). You might find what you are looking for there.
 
 ## Prepared Statements
 Assume an empty table with the following layout:
@@ -18,7 +18,7 @@ package main
 import (
 	"database/sql"
 	"fmt"
-	_ "github.com/Go-SQL-Driver/MySQL"
+	_ "github.com/go-sql-driver/mysql"
 )
 
 func main() {
@@ -70,14 +70,14 @@ func main() {
 
 ## [`time.Time`](http://golang.org/pkg/time/#Time) from `DATETIME`value
 
-Due to [Issue #9](https://github.com/Go-SQL-Driver/MySQL/issues/9) Go-MySQL-Driver currently doesn't support `Scan(*time.Time)`. Here is a simple workaround:
+Due to [Issue #9](https://github.com/go-sql-driver/mysql/issues/9) Go-MySQL-Driver currently doesn't support `Scan(*time.Time)`. Here is a simple workaround:
 ```go
 package main
 
 import (
 	"database/sql"
 	"fmt"
-	_ "github.com/Go-SQL-Driver/MySQL"
+	_ "github.com/go-sql-driver/mysql"
 	"time"
 )
 
@@ -127,7 +127,7 @@ package main
 import (
 	"database/sql"
 	"fmt"
-	_ "github.com/Go-SQL-Driver/MySQL"
+	_ "github.com/go-sql-driver/mysql"
 )
 
 func main() {
