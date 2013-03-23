@@ -68,6 +68,30 @@ func main() {
 }
 ```
 
+## Ignoring NULL values
+
+Maybe you already encountered this error:
+`sql: Scan error on column index 1: unsupported driver -> Scan pair: <nil> -> *string`
+
+Normally you would use [`sql.NullString`](http://golang.org/pkg/database/sql/#NullString) in such a case. But sometimes you don't care if the value is `NULL`, you just want to treat it as an empty string.
+
+You can do this with a small workaround, which takes advantage of the fact, that a [nil-[]byte gets converted to an empty string](http://play.golang.org/p/nivY1yBK3x).
+
+Instead of using `*string` as a `rows.Scan(...)` destination, you simple use `*[]byte` (or [`*sql.RawBytes`](http://golang.org/pkg/database/sql/#RawBytes)), which can take the `nil` value:
+
+```go
+[...]
+var col1, col2 []byte
+
+for rows.Next() {
+	// Scan the value to []byte
+	err = rows.Scan(&col1, &col2)
+
+	// Use the string value
+	fmt.Println(string(col1), string(col2))
+}
+```
+
 ## [`time.Time`](http://golang.org/pkg/time/#Time) from `DATETIME`value
 
 Due to [Issue #9](https://github.com/go-sql-driver/mysql/issues/9) Go-MySQL-Driver currently doesn't support `Scan(*time.Time)`. Here is a simple workaround:
