@@ -151,7 +151,7 @@ func main() {
 	}
 
 	// Make a slice for the values
-	values := make([]*sql.RawBytes, len(columns))
+	values := make([]sql.RawBytes, len(columns))
 
 	// rows.Scan wants '[]interface{}' as an argument, so we must copy the
 	// references into such a slice
@@ -173,12 +173,11 @@ func main() {
 		// Here we just print each column as a string.
 		var value string
 		for i, col := range values {
-			// Since RawBytes might be nil, we must check this before
-			// converting to string
+			// Here we can check if the value is nil (NULL value)
 			if col == nil {
 				value = "NULL"
 			} else {
-				value = string(*col)
+				value = string(col)
 			}
 			fmt.Println(columns[i], ": ", value)
 		}
