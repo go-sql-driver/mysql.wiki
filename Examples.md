@@ -70,6 +70,8 @@ func main() {
 
 ## Ignoring NULL values
 
+_Note: This might cause problems in Go 1.0 since the conversion from integer types to []byte is missing. [The Issue is fixed in Go 1.1+](https://code.google.com/p/go/source/detail?r=1ec96e11707fb211ac58b0c27f7ef5b0e374d501)_
+
 Maybe you already encountered this error:
 `sql: Scan error on column index 1: unsupported driver -> Scan pair: <nil> -> *string`
 
