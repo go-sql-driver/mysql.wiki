@@ -94,56 +94,6 @@ for rows.Next() {
 }
 ```
 
-## [`time.Time`](http://golang.org/pkg/time/#Time) from `DATETIME`value
-
-Due to [Issue #9](https://github.com/go-sql-driver/mysql/issues/9) Go-MySQL-Driver currently doesn't support `Scan(*time.Time)`. Here is a simple workaround:
-```go
-package main
-
-import (
-	"database/sql"
-	"fmt"
-	_ "github.com/go-sql-driver/mysql"
-	"time"
-)
-
-func main() {
-	// Open database connection
-	db, err := sql.Open("mysql", "user:password@/dbname")
-	if err != nil {
-		panic(err.Error())
-	}
-	defer db.Close()
-
-	// Execute the query
-	rows, err := db.Query("SELECT timestamp FROM table")
-	if err != nil {
-		panic(err.Error())
-	}
-
-	var ts string
-	var tt time.Time
-
-	// Fetch rows
-	for rows.Next() {
-		// Scan the value to string
-		err = rows.Scan(&ts)
-		if err != nil {
-			panic(err.Error())
-		}
-
-		// Parse the string to time.Time
-		tt, err = time.Parse("2006-01-02 15:04:05", ts) // this assumes UTC as timezone
-		if err != nil {
-			panic(err.Error())
-		}
-
-		// Do something... here we just print the value
-		fmt.Println(tt.String())
-	}
-}
-```
-
 
 ## [`RawBytes`](http://golang.org/pkg/database/sql/#RawBytes "sql.RawBytes")
 
