@@ -22,7 +22,7 @@ import (
 )
 
 func main() {
-	db, err := sql.Open("mysql", "user:password@tcp(mysqlServerHostName:mysqlPort)/database")
+	db, err := sql.Open("mysql", "user:password@/database")
 	if err != nil {
 		panic(err.Error())
 	}
@@ -108,7 +108,7 @@ import (
 
 func main() {
 	// Open database connection
-	db, err := sql.Open("mysql", "user:password@tcp(127.0.0.1:3306)/dbname?charset=utf8")
+	db, err := sql.Open("mysql", "user:password@/dbname?charset=utf8")
 	if err != nil {
 		panic(err.Error())
 	}
