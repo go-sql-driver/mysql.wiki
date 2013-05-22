@@ -1,5 +1,26 @@
 Many use cases are covered by the [tests of Go-MySQL-Driver](https://github.com/go-sql-driver/mysql/blob/master/driver_test.go "Golang MySQL driver tests"). You might find what you are looking for there.
 
+## A word on sql.Open
+First, you should understand the concept that a `sql.DB` is **not a connection**. When you use `sql.Open()` you get a DB. It manages a pool of connections in the background, and doesn't open any connections until you need them.
+Therefore `sql.Open()` doesn't directly open a connection as of Go 1.1, [although it may change](https://code.google.com/p/go/issues/detail?id=4804) in a future version. As a result, `sql.Open()` does not return an error, if the server isn't available or the connection data (Username, Password) isn't correct. If you want to check this before making queries (e.g at application startup) you can use [`db.Ping()`](http://golang.org/pkg/database/sql/#DB.Ping) or a [simple Query](http://play.golang.org/p/3hLxxNpmDU) in versions prior to Go 1.1.
+
+```go
+db, err := sql.Open("mysql", "user:password@/dbname")
+if err != nil {
+    panic(err.Error()) // Just for example purpose. You should use proper error handling instead of panic
+}
+defer db.Close()
+
+// Open doesn't open a connection. Validate DSN data:
+err = db.Ping()
+if err != nil {
+    panic(err.Error()) // proper error handling instead of panic in your app
+}
+
+// Use the DB normally, execute the querys etc
+[...]
+```
+
 ## Prepared Statements
 Assume an empty table with the following layout:
 ```
@@ -24,21 +45,21 @@ import (
 func main() {
 	db, err := sql.Open("mysql", "user:password@/database")
 	if err != nil {
-		panic(err.Error())
+		panic(err.Error())  // Just for example purpose. You should use proper error handling instead of panic
 	}
 	defer db.Close()
 
 	// Prepare statement for inserting data
 	stmtIns, err := db.Prepare("INSERT INTO squareNum VALUES( ?, ? )") // ? = placeholder
 	if err != nil {
-		panic(err.Error())
+		panic(err.Error()) // proper error handling instead of panic in your app
 	}
 	defer stmtIns.Close() // Close the statement when we leave main() / the program terminates
 
 	// Prepare statement for reading data
 	stmtOut, err := db.Prepare("SELECT squareNumber FROM squarenum WHERE number = ?")
 	if err != nil {
-		panic(err.Error())
+		panic(err.Error()) // proper error handling instead of panic in your app
 	}
 	defer stmtOut.Close()
 
@@ -46,7 +67,7 @@ func main() {
 	for i := 0; i < 25; i++ {
 		_, err = stmtIns.Exec(i, (i * i)) // Insert tuples (i, i^2)
 		if err != nil {
-			panic(err.Error())
+			panic(err.Error()) // proper error handling instead of panic in your app
 		}
 	}
 
@@ -55,14 +76,14 @@ func main() {
 	// Query the square-number of 13
 	err = stmtOut.QueryRow(13).Scan(&squareNum) // WHERE number = 13
 	if err != nil {
-		panic(err.Error())
+		panic(err.Error()) // proper error handling instead of panic in your app
 	}
 	fmt.Printf("The square number of 13 is: %d", squareNum)
 
 	// Query another number.. 1 maybe?
 	err = stmtOut.QueryRow(1).Scan(&squareNum) // WHERE number = 1
 	if err != nil {
-		panic(err.Error())
+		panic(err.Error()) // proper error handling instead of panic in your app
 	}
 	fmt.Printf("The square number of 1 is: %d", squareNum)
 }
@@ -78,7 +99,6 @@ Maybe you already encountered this error:
 Normally you would use [`sql.NullString`](http://golang.org/pkg/database/sql/#NullString) in such a case. But sometimes you don't care if the value is `NULL`, you just want to treat it as an empty string.
 
 You can do this with a small workaround, which takes advantage of the fact, that a [nil-[]byte gets converted to an empty string](http://play.golang.org/p/nivY1yBK3x).
-
 Instead of using `*string` as a `rows.Scan(...)` destination, you simple use `*[]byte` (or [`*sql.RawBytes`](http://golang.org/pkg/database/sql/#RawBytes)), which can take the `nil` value:
 
 ```go
@@ -88,6 +108,10 @@ var col1, col2 []byte
 for rows.Next() {
 	// Scan the value to []byte
 	err = rows.Scan(&col1, &col2)
+
+	if err != nil {
+		panic(err.Error()) // Just for example purpose. You should use proper error handling instead of panic
+	}
 
 	// Use the string value
 	fmt.Println(string(col1), string(col2))
@@ -110,20 +134,20 @@ func main() {
 	// Open database connection
 	db, err := sql.Open("mysql", "user:password@/dbname?charset=utf8")
 	if err != nil {
-		panic(err.Error())
+		panic(err.Error())  // Just for example purpose. You should use proper error handling instead of panic
 	}
 	defer db.Close()
 
 	// Execute the query
 	rows, err := db.Query("SELECT * FROM table")
 	if err != nil {
-		panic(err.Error())
+		panic(err.Error()) // proper error handling instead of panic in your app
 	}
 
 	// Get column names
 	columns, err := rows.Columns()
 	if err != nil {
-		panic(err.Error())
+		panic(err.Error()) // proper error handling instead of panic in your app
 	}
 
 	// Make a slice for the values
@@ -142,7 +166,7 @@ func main() {
 		// get RawBytes from data
 		err = rows.Scan(scanArgs...)
 		if err != nil {
-			panic(err.Error())
+			panic(err.Error()) // proper error handling instead of panic in your app
 		}
 
 		// Now do something with the data.
