@@ -1,4 +1,4 @@
-Many use cases are covered by the [tests of Go-MySQL-Driver](https://github.com/go-sql-driver/mysql/blob/master/driver_test.go "Golang MySQL driver tests"). You might find what you are looking for there.
+A detailed introduction to the [database/sql](http://golang.org/pkg/database/sql/) package is available here: https://github.com/VividCortex/go-database-sql-tutorial
 
 ## A word on sql.Open
 First, you should understand the concept that a `sql.DB` is **not a connection**. When you use `sql.Open()` you get a DB. It manages a pool of connections in the background, and doesn't open any connections until you need them.
