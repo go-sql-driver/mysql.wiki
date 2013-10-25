@@ -23,4 +23,4 @@ import (
 
 [...]
 ```
-http://code.google.com/p/appengine-go/source/browse/appengine/cloudsql/cloudsql.go
+https://developers.google.com/appengine/docs/go/cloud-sql/reference
