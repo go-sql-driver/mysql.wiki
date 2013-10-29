@@ -24,3 +24,7 @@ import (
 [...]
 ```
 https://developers.google.com/appengine/docs/go/cloud-sql/reference
+
+### Revisit design decisions
+ - Check `mysqlConn` field order for alignment (move `uint8` fields down)
+ - Add `openTx bool` to `mysqlConn`, set to `true` on `Begin` and change `mysqlTx` to `type mysqlTx mysqlConn`
