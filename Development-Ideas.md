@@ -10,17 +10,3 @@ http://dev.mysql.com/doc/internals/en/capability-flags.html#flag-CLIENT_CONNECT_
 ### Network Compression Mode ([Issue #24](https://github.com/go-sql-driver/mysql/issues/24))
 http://dev.mysql.com/doc/internals/en/compression.html
 
-### [Google CloudSQL](https://developers.google.com/cloud-sql/) Support
-CloudSQL is hosted MySQL available on AppEngine. The driver should provide support via a build tag:
-```
-// +build appengine
-
-package mysql
-
-import (
-        "appengine/cloudsql"
-)
-
-[...]
-```
-https://developers.google.com/appengine/docs/go/cloud-sql/reference
