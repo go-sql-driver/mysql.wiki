@@ -183,6 +183,9 @@ func main() {
 		}
 		fmt.Println("-----------------------------------")
 	}
+	if err = rows.Err(); err != nil {
+		panic(err.Error()) // proper error handling instead of panic in your app
+	}
 }
 ```
 
