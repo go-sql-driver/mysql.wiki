@@ -4,4 +4,4 @@ However, we can't fix some of them, as they would break many existing setups. So
 
 In this page, we try to collect those, so that we can fix them if we are about to release an incompatible version 2 of this driver.
 
-* DNSes should be regular URIs (#591)
+* DNSes should be regular URIs ([#591](https://github.com/go-sql-driver/mysql/issues/591))
