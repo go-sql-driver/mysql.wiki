@@ -2,7 +2,7 @@
 
 ## A word on sql.Open
 First, you should understand the concept that a `sql.DB` is **not a connection**. When you use `sql.Open()` you get a handle for a database. The database/sql package manages a pool of connections in the background, and doesn't open any connections until you need them.
-Therefore `sql.Open()` doesn't directly open a connection as of Go 1.1, [although it may change](https://code.google.com/p/go/issues/detail?id=4804) in a future version. As a result, `sql.Open()` does not return an error, if the server isn't available or the connection data (Username, Password) isn't correct. If you want to check this before making queries (e.g at application startup) you can use [`db.Ping()`](http://golang.org/pkg/database/sql/#DB.Ping) in Go 1.1 or a [simple Query](http://play.golang.org/p/3hLxxNpmDU) in versions prior to Go 1.1.
+Therefore `sql.Open()` doesn't directly open a connection. As a result, `sql.Open()` does not return an error, if the server isn't available or the connection data (Username, Password) isn't correct. If you want to check this before making queries (e.g at application startup) you can use [`db.Ping()`](http://golang.org/pkg/database/sql/#DB.Ping).
 
 ```go
 db, err := sql.Open("mysql", "user:password@/dbname")
@@ -90,8 +90,6 @@ func main() {
 ```
 
 ## Ignoring NULL values
-
-_Note: This might cause problems in Go 1.0 since the conversion from integer types to []byte is missing. [The Issue is fixed in Go 1.1+](https://code.google.com/p/go/source/detail?r=1ec96e11707fb211ac58b0c27f7ef5b0e374d501)_
 
 Maybe you already encountered this error:
 `sql: Scan error on column index 1: unsupported driver -> Scan pair: <nil> -> *string`
