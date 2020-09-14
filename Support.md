@@ -1,6 +1,6 @@
-Maintainers are not free tech support.  We use issue tracker to track issues.  Please don't use issue tracker as user forum.
+The issue tracker is only used to track issues. Please don't use the issue tracker as a user forum or to ask for help regarding Go and MySQL, unless it clearly indicates the a problem with the driver itself. Maintainers are not free tech support.
 
-You can ask question at some user communities:
+Here are some communities where you can ask your questions instead:
 
 * [Stack Overflow](https://stackoverflow.com/questions/tagged/go+mysql) -- Use `[go] [mysql]` tag.
 * [go-nuts](https://groups.google.com/forum/#!forum/golang-nuts) -- User forum for Gophers.
