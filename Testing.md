@@ -21,6 +21,9 @@ $ SET MYSQL_TEST_PASS=root
 
 ## Use Docker to run MySQL.
 
+You don't need to set environment variable with this MySQL server with Docker.
+
 ```sh
-$ docker run -e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=gotest -p 3306:3306 --rm --name mysqld mysql:latest --innodb-flush-log-at-trx-commit=0 --local-infile=1
+$ docker run -e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=gotest -p 3306:3306 \
+    --rm --name mysqld mysql:latest --innodb-flush-log-at-trx-commit=0 --local-infile=1
 ```
