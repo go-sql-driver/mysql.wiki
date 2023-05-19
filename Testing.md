@@ -18,3 +18,9 @@ $ SET MYSQL_TEST_PASS=root
 * `MYSQL_TEST_ADDR` ( Network Adress )
 * `MYSQL_TEST_DBNAME` ( Database name)
 * `MYSQL_TEST_CONCURRENT` ( 1 = enable ConcurrentTest )
+
+## Use Docker to run MySQL.
+
+```sh
+$ docker run -e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=gotest -p 3306:3306 --rm --name mysqld mysql:latest --innodb-flush-log-at-trx-commit=0 --local-infile=1
+```
