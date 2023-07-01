@@ -8,6 +8,8 @@ docker run -e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=gotest -p 3306:33
 * `--innodb-flush-log-at-trx-commit=0`: Do not wait disk at commit. This option is just for performance.
 * `--local-infile=1`: Enable `LOAD LOCAL INFILE` query.
 
+If you set up MySQL without Docker, set `local-infile` server setting.
+
 
 ## Parameters for test
 
