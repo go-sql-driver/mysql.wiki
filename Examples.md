@@ -22,15 +22,18 @@ if err != nil {
 ```
 
 ## Prepared Statements
+
 Assume an empty table with the following layout:
+
 ```
-+--------------+---------+------+-----+---------+-------+
-| Field        | Type    | Null | Key | Default | Extra |
-+--------------+---------+------+-----+---------+-------+
-| number       | int(11) | NO   | PRI | NULL    |       |
-| squareNumber | int(11) | NO   |     | NULL    |       |
-+--------------+---------+------+-----+---------+-------+
++---------------+---------+------+-----+---------+-------+
+| Field         | Type    | Null | Key | Default | Extra |
++---------------+---------+------+-----+---------+-------+
+| number        | int(11) | NO   | PRI | NULL    |       |
+| square_number | int(11) | NO   |     | NULL    |       |
++---------------+---------+------+-----+---------+-------+
 ```
+
 In this example we prepare two statements - one for inserting tuples (rows) and one to query.
 
 ```go
@@ -50,14 +53,14 @@ func main() {
 	defer db.Close()
 
 	// Prepare statement for inserting data
-	stmtIns, err := db.Prepare("INSERT INTO squareNum VALUES( ?, ? )") // ? = placeholder
+	stmtIns, err := db.Prepare("INSERT INTO squarenum VALUES( ?, ? )") // ? = placeholder
 	if err != nil {
 		panic(err.Error()) // proper error handling instead of panic in your app
 	}
 	defer stmtIns.Close() // Close the statement when we leave main() / the program terminates
 
 	// Prepare statement for reading data
-	stmtOut, err := db.Prepare("SELECT squareNumber FROM squarenum WHERE number = ?")
+	stmtOut, err := db.Prepare("SELECT square_number FROM squarenum WHERE number = ?")
 	if err != nil {
 		panic(err.Error()) // proper error handling instead of panic in your app
 	}
